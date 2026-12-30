@@ -27,8 +27,8 @@ body{min-height:100vh;color:var(--light);font:400 18px/1.6 var(--serif);overflow
 .seal{position:absolute;z-index:4;left:50%;top:58%;width:clamp(112px,20vw,156px);aspect-ratio:1;translate:-50% -50%;margin:0;border-radius:50%;animation:glow 2.4s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 34px 8px #ff6a2a77}}
 .seal svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 5px 6px #0007)}
-.seal .l{clip-path:polygon(0 0,54% 0,44% 34%,57% 62%,46% 100%,0 100%)}
-.seal .r{clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%,57% 62%,44% 34%)}
+.seal .hl{clip-path:polygon(0 0,54% 0,44% 34%,57% 62%,46% 100%,0 100%)}
+.seal .hr{clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%,57% 62%,44% 34%)}
 .open,.open .seal{animation:none}
 .open .seal{box-shadow:none}
 .spark{position:absolute;z-index:5;left:50%;top:58%;width:6px;height:6px;border-radius:50%;background:#ffcf8a;box-shadow:0 0 10px 3px #ff7a33;animation:burst 1s ease-out forwards}
@@ -132,7 +132,7 @@ if (FORM_URL) { var b=document.getElementById('btn'); b.href=FORM_URL; b.removeA
 
 var seal='<svg viewBox="0 0 100 100"><path fill="#d8431c" d="M50 3c9-1 13 7 21 9s17 4 18 13 9 13 8 23-8 13-10 22-6 18-16 19-13 9-23 8-13-7-22-10S8 82 8 72 1 58 3 48s9-13 11-22 6-17 16-17S41 4 50 3z"/><circle cx="50" cy="50" r="33" fill="none" stroke="#8f2408" stroke-width="2.5"/><path d="M30 49L50 30l20 19M35 46v24h30V46" fill="none" stroke="#ffd9b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 70V59a5 5 0 0110 0v11" fill="none" stroke="#ffd9b8" stroke-width="3.5"/></svg>';
 document.querySelector('.stamp').innerHTML=seal;
-document.querySelector('.seal').innerHTML=seal.replace('<svg','<svg class="l"')+seal.replace('<svg','<svg class="r"');
+document.querySelector('.seal').innerHTML=seal.replace('<svg','<svg class="hl"')+seal.replace('<svg','<svg class="hr"');
 
 var house='<svg viewBox="0 0 52 56"><path d="M4 26L26 6l22 20v26H4z" fill="none" stroke="#2a1e16" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 52V36a7 7 0 0114 0v16z" fill="#ff5b2e"/></svg>';
 document.getElementById('places').innerHTML=house+house+house;
@@ -156,8 +156,8 @@ env.addEventListener('click',function(){
   env.style.animation='none'; env.classList.add('open'); $('.hint').style.visibility='hidden';
   /* 1. печать дрожит и трескается */
   go(seal,[{transform:'none'},{transform:'scale(.93) rotate(-4deg)',offset:.3},{transform:'scale(1.07) rotate(3deg)',offset:.65},{transform:'none'}],0,520);
-  go($('.seal .l'),[{transform:'none',opacity:1},{transform:'translate(-8px,0) rotate(-6deg)',opacity:1,offset:.3},{transform:'translate(-70px,110px) rotate(-55deg)',opacity:0}],520,900,'cubic-bezier(.5,0,.8,.5)');
-  go($('.seal .r'),[{transform:'none',opacity:1},{transform:'translate(8px,0) rotate(6deg)',opacity:1,offset:.3},{transform:'translate(70px,130px) rotate(60deg)',opacity:0}],520,900,'cubic-bezier(.5,0,.8,.5)');
+  go($('.seal .hl'),[{transform:'none',opacity:1},{transform:'translate(-8px,0) rotate(-6deg)',opacity:1,offset:.3},{transform:'translate(-70px,110px) rotate(-55deg)',opacity:0}],520,900,'cubic-bezier(.5,0,.8,.5)');
+  go($('.seal .hr'),[{transform:'none',opacity:1},{transform:'translate(8px,0) rotate(6deg)',opacity:1,offset:.3},{transform:'translate(70px,130px) rotate(60deg)',opacity:0}],520,900,'cubic-bezier(.5,0,.8,.5)');
   for(var k=0;k<22;k++){var p=document.createElement('i');p.className='spark';var a=k/22*6.28,d=130+(k%4)*45;p.style.setProperty('--x',Math.cos(a)*d+'px');p.style.setProperty('--y',Math.sin(a)*d+'px');p.style.animationDelay='.5s';p.style.opacity=0;p.style.animationFillMode='forwards';env.appendChild(p)}
   /* 2. клапан откидывается */
   go(flap,[{transform:'perspective(1200px) rotateX(0)'},{transform:'perspective(1200px) rotateX(180deg)'}],1000,950);
