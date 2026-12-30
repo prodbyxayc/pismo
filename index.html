@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e0c0b">
+<title>Тебе письмо · Хаус</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Marck+Script&family=Unbounded:wght@600&display=swap">
+<style>
+:root{--night:#0e0c0b;--paper:#f3e8d2;--paper2:#e7d6b6;--ink:#2a1e16;--hot:#ff5b2e;--light:#f1e9dd}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--night);-webkit-text-size-adjust:100%}
+body{min-height:100vh;color:var(--light);font:500 21px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:hidden;
+ background:radial-gradient(120% 70% at 50% 30%,#2a1a10 0,var(--night) 65%) fixed,var(--night)}
+.stars{position:fixed;inset:0;pointer-events:none}
+.stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffc98a;opacity:0;animation:float 7s infinite ease-in-out}
+@keyframes float{0%{opacity:0;transform:translateY(20px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-60px)}}
+.gate{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:24px;transition:opacity .6s,transform .6s}
+.gate h1{font:400 40px/1.15 "Marck Script",cursive;text-align:center}
+.env{position:relative;width:min(340px,88vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;perspective:900px;animation:bob 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.env:focus-visible{outline:2px solid var(--hot);outline-offset:10px}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
+.back,.front,.flap,.peek{position:absolute;display:block}
+.back{inset:0;background:#c9b088;border-radius:6px;box-shadow:0 30px 60px #000a}
+.peek{left:6%;right:6%;top:8%;height:80%;background:var(--paper);border-radius:4px;z-index:1;transition:transform .8s .55s cubic-bezier(.2,.8,.2,1)}
+.front{inset:0;z-index:2;border-radius:6px;background:linear-gradient(160deg,var(--paper),var(--paper2));
+ clip-path:polygon(0 0,50% 56%,100% 0,100% 100%,0 100%)}
+.flap{left:0;right:0;top:0;height:60%;z-index:3;transform-origin:top;background:linear-gradient(#eadab9,#d9c39b);
+ clip-path:polygon(0 0,100% 0,50% 100%);transition:transform .65s .25s ease-in,z-index 0s .6s}
+.seal{position:absolute;z-index:4;left:50%;top:58%;width:84px;height:84px;margin:-42px}
+.seal svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 4px 5px #0006);transition:transform .45s ease-out,opacity .45s .15s}
+.seal .l{clip-path:polygon(0 0,54% 0,44% 34%,57% 62%,46% 100%,0 100%)}
+.seal .r{clip-path:polygon(54% 0,100% 0,100% 100%,46% 100%,57% 62%,44% 34%)}
+.open{animation:none}
+.open .seal .l{transform:translate(-26px,10px) rotate(-20deg);opacity:0}
+.open .seal .r{transform:translate(26px,14px) rotate(22deg);opacity:0}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .peek{transform:translateY(-52%)}
+.hint{font-style:italic;opacity:.8}
+.letter{position:relative;width:min(640px,100% - 24px);margin:24px auto 56px;padding:46px 26px 54px;color:var(--ink);border-radius:6px;
+ background:radial-gradient(130% 90% at 50% 40%,var(--paper) 55%,var(--paper2) 100%);box-shadow:0 30px 70px #000c,inset 0 0 60px #9a6b2f33}
+.letter p{margin-top:18px}
+.letter h2{font:600 clamp(26px,8vw,40px)/1.2 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
+.letter h3{font:400 30px/1.2 "Marck Script",cursive;margin-top:36px;color:#a5300f}
+.hello{font:400 30px/1.3 "Marck Script",cursive;margin-top:30px!important}
+.big{text-align:center;margin-top:30px!important}
+.big b{display:block;font:600 clamp(38px,12vw,60px)/1.1 Unbounded,sans-serif;letter-spacing:-.04em}
+.places{display:flex;justify-content:center;gap:18px;margin-top:22px}
+.places svg{width:52px;height:56px}
+.btn{display:block;margin:32px auto 0;max-width:380px;padding:18px 22px;border-radius:99px;background:var(--hot);color:#160a05;text-align:center;text-decoration:none;font:700 23px/1.2 "Cormorant Garamond",serif}
+.btn[aria-disabled=true]{background:none;border:2px dashed #a5300f;color:#a5300f}
+.sign{font:400 34px/1.2 "Marck Script",cursive;text-align:right;margin-top:34px!important}
+.ps{font-style:italic;font-size:19px}
+.js .letter{display:none}
+.js .shown .letter{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
+.shown .gate{display:none}
+.gate.out{opacity:0;transform:scale(1.06)}
+html:not(.js) .gate{display:none}
+@keyframes rise{from{opacity:0;transform:translateY(70px) scaleY(.6);transform-origin:top}to{opacity:1;transform:none;transform-origin:top}}
+@media (min-width:700px){body{font-size:23px}.letter{padding:64px 60px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<script>document.documentElement.className='js'</script>
+</head>
+<body>
+<div class="stars" id="stars" aria-hidden="true"></div>
+<main id="stage">
+ <section class="gate" id="gate">
+  <h1>Тебе письмо</h1>
+  <button class="env" id="env" type="button" aria-label="Открыть письмо">
+   <span class="back"></span><span class="peek"></span><span class="front"></span><span class="flap"></span>
+   <span class="seal" aria-hidden="true"></span>
+  </button>
+  <p class="hint">Нажми на печать</p>
+ </section>
+
+ <article class="letter" id="letter" tabindex="-1">
+  <h2>Начни год с&nbsp;Хаусом</h2>
+  <p class="hello">С Новым годом!</p>
+  <p>Открываю личную работу со мной на весь январь. Она платная, сразу говорю.</p>
+  <p>Фокус при этом остаётся целиком. Пост раз в&nbsp;неделю и мой ответ в&nbsp;личке за 48&nbsp;часов никуда не деваются, доплачивать за них не надо.</p>
+  <h3>Тогда за что платить?</h3>
+  <p>В Фокусе ты читаешь, а когда застрял, пишешь и получаешь мой взгляд. В&nbsp;личной работе я весь месяц иду рядом с&nbsp;твоей ситуацией. Мы созваниваемся, я помню, на чём остановились, и сам спрашиваю, что там с&nbsp;твоим ходом.</p>
+  <h3>Как это будет</h3>
+  <p>Первый созвон на час, потом ещё три по 40&nbsp;минут, раз в&nbsp;неделю. Между ними переписка, по будням отвечаю в&nbsp;течение суток.</p>
+  <h3>С чем приходить</h3>
+  <p>С разговором, который таскаешь с&nbsp;собой полгода. С&nbsp;работой, из которой пора валить. С&nbsp;деньгами. С&nbsp;делом, на которое не хватает смелости. Или с&nbsp;тем, что всё вроде норм, а внутри жмёт.</p>
+  <p>Не знаешь, какой у тебя ход? Тоже годится, с&nbsp;этого и начнём.</p>
+  <p>Домашек и отчётов не будет. Не сделал, так разберёмся почему, без порки. Гуру и психолога я изображать не стану. Готовые тексты и воронки сюда не входят.</p>
+  <p>Что расскажешь, в&nbsp;канал без твоего согласия не попадёт.</p>
+  <p class="big"><b>10 000 ₽</b>за весь январь</p>
+  <p>Рядом с&nbsp;подпиской это дорого, понимаю.</p>
+  <div class="places" role="img" aria-label="Три места" id="places"></div>
+  <p class="big">Мест три. Работаем до 31&nbsp;января, и чем раньше зайдёшь, тем больше января нам достанется.</p>
+  <a class="btn" id="btn" target="_blank" rel="noopener" aria-disabled="true">Анкета откроется 1 января</a>
+  <p class="ps">Анкета ни к чему не обязывает. Сначала напишу тебе лично, и всё обсудим. Не откликается, тоже норм.</p>
+  <p class="sign">Саша Хаус</p>
+  <p class="ps">P.S. Это не психотерапия и не лечение. Обещать тебе новую жизнь к февралю я тоже не стану.</p>
+ </article>
+</main>
+<script>
+/* ↓ СЮДА ССЫЛКУ НА АНКЕТУ, между кавычками */
+var FORM_URL = "";
+
+if (FORM_URL) { var b=document.getElementById('btn'); b.href=FORM_URL; b.removeAttribute('aria-disabled'); b.textContent='Заполнить анкету'; }
+
+var seal='<svg viewBox="0 0 100 100"><path fill="#d8431c" d="M50 3c9-1 13 7 21 9s17 4 18 13 9 13 8 23-8 13-10 22-6 18-16 19-13 9-23 8-13-7-22-10S8 82 8 72 1 58 3 48s9-13 11-22 6-17 16-17S41 4 50 3z"/><circle cx="50" cy="50" r="33" fill="none" stroke="#8f2408" stroke-width="2.5"/><path d="M30 49L50 30l20 19M35 46v24h30V46" fill="none" stroke="#ffd9b8" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M45 70V59a5 5 0 0110 0v11" fill="none" stroke="#ffd9b8" stroke-width="3.5"/></svg>';
+document.querySelector('.seal').innerHTML=seal.replace('<svg','<svg class="l"')+seal.replace('<svg','<svg class="r"');
+
+var house='<svg viewBox="0 0 52 56"><path d="M4 26L26 6l22 20v26H4z" fill="none" stroke="#2a1e16" stroke-width="2.5" stroke-linejoin="round"/><path d="M19 52V36a7 7 0 0114 0v16z" fill="#ff5b2e"/></svg>';
+document.getElementById('places').innerHTML=house+house+house;
+
+var s=document.getElementById('stars');
+for(var i=0;i<22;i++){var d=document.createElement('i');d.style.left=(i*47%100)+'%';d.style.top=(i*29%100)+'%';d.style.animationDelay=(i*0.6%7)+'s';s.appendChild(d)}
+
+var env=document.getElementById('env'),done=false;
+env.addEventListener('click',function(){
+  if(done)return; done=true;
+  env.classList.add('open');
+  var calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  setTimeout(function(){document.getElementById('gate').classList.add('out')},calm?0:1500);
+  setTimeout(function(){document.getElementById('stage').classList.add('shown');scrollTo(0,0);document.getElementById('letter').focus({preventScroll:true})},calm?0:2100);
+});
+</script>
+</body>
+</html>
