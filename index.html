@@ -5,18 +5,18 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0e0c0b">
 <title>Тебе письмо · Хаус</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Marck+Script&family=Unbounded:wght@600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;600;700&family=Unbounded:wght@500;600&display=swap">
 <style>
 :root{--night:#0e0c0b;--paper:#f3e8d2;--paper2:#e7d6b6;--ink:#2a1e16;--hot:#ff5b2e;--light:#f1e9dd}
 *{box-sizing:border-box;margin:0;padding:0}
 html{background:var(--night);-webkit-text-size-adjust:100%}
-body{min-height:100vh;color:var(--light);font:500 21px/1.5 "Cormorant Garamond",Georgia,serif;overflow-x:hidden;
+body{min-height:100vh;color:var(--light);font:400 19px/1.55 "Golos Text",-apple-system,system-ui,sans-serif;overflow-x:hidden;
  background:radial-gradient(120% 70% at 50% 30%,#2a1a10 0,var(--night) 65%) fixed,var(--night)}
 .stars{position:fixed;inset:0;pointer-events:none}
 .stars i{position:absolute;width:3px;height:3px;border-radius:50%;background:#ffc98a;opacity:0;animation:float 7s infinite ease-in-out}
 @keyframes float{0%{opacity:0;transform:translateY(20px)}50%{opacity:.7}100%{opacity:0;transform:translateY(-60px)}}
 .gate{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:44px;padding:24px;transition:opacity .6s,transform .6s}
-.gate h1{font:400 40px/1.15 "Marck Script",cursive;text-align:center}
+.gate h1{font:600 32px/1.15 Unbounded,"Golos Text",-apple-system,sans-serif;text-align:center}
 .env{position:relative;width:min(340px,88vw);aspect-ratio:3/2;border:0;background:none;cursor:pointer;perspective:900px;animation:bob 4s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
 .env:focus-visible{outline:2px solid var(--hot);outline-offset:10px}
 @keyframes bob{50%{transform:translateY(-10px) rotate(-1deg)}}
@@ -36,28 +36,28 @@ body{min-height:100vh;color:var(--light);font:500 21px/1.5 "Cormorant Garamond",
 .open .seal .r{transform:translate(26px,14px) rotate(22deg);opacity:0}
 .open .flap{transform:rotateX(180deg);z-index:0}
 .open .peek{transform:translateY(-52%)}
-.hint{font-style:italic;opacity:.8}
-.letter{position:relative;width:min(640px,100% - 24px);margin:24px auto 56px;padding:46px 26px 54px;color:var(--ink);border-radius:6px;
- background:radial-gradient(130% 90% at 50% 40%,var(--paper) 55%,var(--paper2) 100%);box-shadow:0 30px 70px #000c,inset 0 0 60px #9a6b2f33}
-.letter p{margin-top:18px}
-.letter h2{font:600 clamp(26px,8vw,40px)/1.2 Unbounded,sans-serif;letter-spacing:-.03em;text-align:center}
-.letter h3{font:400 30px/1.2 "Marck Script",cursive;margin-top:36px;color:#a5300f}
-.hello{font:400 30px/1.3 "Marck Script",cursive;margin-top:30px!important}
-.big{text-align:center;margin-top:30px!important}
-.big b{display:block;font:600 clamp(38px,12vw,60px)/1.1 Unbounded,sans-serif;letter-spacing:-.04em}
-.places{display:flex;justify-content:center;gap:18px;margin-top:22px}
+.hint{opacity:.8}
+.letter{position:relative;width:100%;min-height:100vh;min-height:100svh;margin:0 auto;padding:44px 20px 56px;color:var(--ink);
+ background:radial-gradient(130% 90% at 50% 40%,var(--paper) 55%,var(--paper2) 100%)}
+.letter p{margin-top:20px}
+.letter h2{font:600 clamp(32px,9.4vw,72px)/1.12 Unbounded,"Golos Text",-apple-system,sans-serif;letter-spacing:-.03em}
+.letter h3{font:600 clamp(21px,5.6vw,32px)/1.25 Unbounded,"Golos Text",-apple-system,sans-serif;letter-spacing:-.02em;margin-top:42px;color:#a5300f}
+.hello{font-weight:700;margin-top:28px!important;font-size:1.25em}
+.big{margin-top:34px!important}
+.big b{display:block;font:600 clamp(48px,14vw,104px)/1.1 Unbounded,"Golos Text",-apple-system,sans-serif;letter-spacing:-.04em}
+.places{display:flex;gap:18px;margin-top:22px}
 .places svg{width:52px;height:56px}
-.btn{display:block;margin:32px auto 0;max-width:380px;padding:18px 22px;border-radius:99px;background:var(--hot);color:#160a05;text-align:center;text-decoration:none;font:700 23px/1.2 "Cormorant Garamond",serif}
+.btn{display:block;margin:34px 0 0;padding:20px 22px;border-radius:99px;background:var(--hot);color:#160a05;text-align:center;text-decoration:none;font:700 20px/1.2 "Golos Text",-apple-system,system-ui,sans-serif}
 .btn[aria-disabled=true]{background:none;border:2px dashed #a5300f;color:#a5300f}
-.sign{font:400 34px/1.2 "Marck Script",cursive;text-align:right;margin-top:34px!important}
-.ps{font-style:italic;font-size:19px}
+.sign{font:600 24px/1.2 Unbounded,"Golos Text",-apple-system,sans-serif;margin-top:40px!important}
+.ps{font-size:.85em;opacity:.85}
 .js .letter{display:none}
 .js .shown .letter{display:block;animation:rise 1s cubic-bezier(.2,.8,.2,1) both}
 .shown .gate{display:none}
 .gate.out{opacity:0;transform:scale(1.06)}
 html:not(.js) .gate{display:none}
 @keyframes rise{from{opacity:0;transform:translateY(70px) scaleY(.6);transform-origin:top}to{opacity:1;transform:none;transform-origin:top}}
-@media (min-width:700px){body{font-size:23px}.letter{padding:64px 60px}}
+@media (min-width:700px){body{font-size:25px}.letter{width:min(1200px,96vw);min-height:96vh;margin:2vh auto;padding:72px 80px;border-radius:10px;box-shadow:0 30px 70px #000c}.btn{max-width:520px;font-size:23px}.sign{font-size:30px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 <script>document.documentElement.className='js'</script>
